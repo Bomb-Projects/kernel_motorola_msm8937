@@ -1351,6 +1351,14 @@ source "drivers/input/touchscreen/synaptics_tcm/Kconfig"
 
 source "drivers/input/touchscreen/focaltech_touch/Kconfig"
 
+source "drivers/input/touchscreen/focaltech_mmi/Kconfig"
+
+source "drivers/input/touchscreen/himax_mmi/Kconfig"
+
+source "drivers/input/touchscreen/ilitek_mmi/Kconfig"
+
+source "drivers/input/touchscreen/synaptics_mmi/Kconfig"
+
 source "drivers/input/touchscreen/nt36xxx/Kconfig"
 
 config TOUCHSCREEN_GEN_VKEYS
