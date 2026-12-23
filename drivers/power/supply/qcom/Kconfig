@@ -70,6 +70,15 @@ config SMB138X_CHARGER
 	  The driver reports the charger status via the power supply framework.
 	  A charger status change triggers an IRQ via the device STAT pin.
 
+config QPNP_SMBCHARGER_MMI_LITE
+	tristate "QPNP SMB Charger driver MMI LITE"
+	depends on MFD_SPMI_PMIC
+	depends on !QPNP_SMBCHARGER
+	help
+	  Say Y here to enable the Motorola MMI Lite variant of the QPNP SMB
+	  charger driver. It supports USB detection and battery charging up to
+	  3A and exposes the charger through the power supply framework.
+
 config SMB1390_CHARGE_PUMP_PSY
 	tristate "SMB1390 power supply framework based driver"
 	depends on MFD_I2C_PMIC
