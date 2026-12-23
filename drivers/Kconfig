@@ -166,6 +166,7 @@ source "drivers/soc/Kconfig"
 source "drivers/devfreq/Kconfig"
 
 source "drivers/extcon/Kconfig"
+source "drivers/switch/Kconfig"
 
 source "drivers/memory/Kconfig"
 

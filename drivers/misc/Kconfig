@@ -302,6 +302,13 @@ config MOTO_UTAG
 	  Enable access to Motorola configuration and hardware utags through
 	  procfs.
 
+config ALSA_TO_H2W
+	tristate "ALSA to H2W wired headset detection converter"
+	depends on INPUT && SWITCH
+	help
+	  Convert ALSA switch events into the Android h2w switch class used
+	  by the Motorola headset observer.
+
 config SGI_GRU
 	tristate "SGI GRU driver"
 	depends on X86_UV && SMP

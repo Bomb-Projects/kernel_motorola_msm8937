@@ -1,0 +1,5 @@
+menuconfig SWITCH
+	tristate "Switch class support"
+	help
+	  Enable the legacy Android switch class used by Motorola headset
+	  compatibility drivers.
