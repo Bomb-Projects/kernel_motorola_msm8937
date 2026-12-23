@@ -215,6 +215,43 @@ int legacy_msm_sensor_power_up(struct msm_sensor_ctrl_t *s_ctrl)
 		}
 	}
 
+	if (rc < 0 && s_ctrl->sensordata->cam_slave_info &&
+		s_ctrl->sensordata->cam_slave_info->slave_addr2 > 0) {
+		sensor_i2c_client->cci_client->sid =
+			s_ctrl->sensordata->cam_slave_info->slave_addr2 >> 1;
+		slave_info->sensor_slave_addr =
+			s_ctrl->sensordata->cam_slave_info->slave_addr2;
+		for (retry = 0; retry < 3; retry++) {
+			if (s_ctrl->is_secure) {
+				rc = legacy_msm_camera_tz_i2c_power_up(
+					sensor_i2c_client);
+				if (rc < 0) {
+#ifdef CONFIG_MSM_SEC_CCI_DEBUG
+					s_ctrl->sensor_i2c_client->i2c_func_tbl =
+						&msm_sensor_cci_func_tbl;
+#else
+					return rc;
+#endif
+				} else {
+					s_ctrl->sensor_i2c_client->i2c_func_tbl =
+						&msm_sensor_secure_func_tbl;
+				}
+			}
+			rc = legacy_msm_camera_power_up(power_info,
+				s_ctrl->sensor_device_type, sensor_i2c_client);
+			if (rc < 0)
+				return rc;
+			rc = legacy_msm_sensor_check_id(s_ctrl);
+			if (rc < 0) {
+				legacy_msm_camera_power_down(power_info,
+					s_ctrl->sensor_device_type, sensor_i2c_client);
+				msleep(20);
+				continue;
+			}
+			break;
+		}
+	}
+
 	return rc;
 }
 
@@ -241,6 +278,8 @@ int legacy_msm_sensor_match_id(struct msm_sensor_ctrl_t *s_ctrl)
 {
 	int rc = 0;
 	uint16_t chipid = 0;
+	uint16_t modelid = 0;
+	uint16_t chipid_mask = 0;
 	struct msm_camera_i2c_client *sensor_i2c_client;
 	struct msm_camera_slave_info *slave_info;
 	const char *sensor_name;
@@ -269,12 +308,36 @@ int legacy_msm_sensor_match_id(struct msm_sensor_ctrl_t *s_ctrl)
 		return rc;
 	}
 
-	pr_debug("%s: read id: 0x%x expected id 0x%x:\n",
-			__func__, chipid, slave_info->sensor_id);
-	if (msm_sensor_id_by_mask(s_ctrl, chipid) != slave_info->sensor_id) {
+	pr_debug("%s: read id: 0x%x expected id 0x%x or 0x%x:\n",
+			__func__, chipid, slave_info->sensor_id,
+			slave_info->sensor_id2);
+	chipid_mask = msm_sensor_id_by_mask(s_ctrl, chipid);
+	if (chipid_mask != slave_info->sensor_id) {
+		if (slave_info->sensor_id2 > 0 &&
+			chipid_mask == slave_info->sensor_id2)
+			goto sensor_id_match;
 		pr_err("%s chip id %x does not match %x\n",
 				__func__, chipid, slave_info->sensor_id);
 		return -ENODEV;
+	}
+
+sensor_id_match:
+	if (slave_info->sensor_model_id) {
+		rc = sensor_i2c_client->i2c_func_tbl->i2c_read(
+			sensor_i2c_client, slave_info->sensor_model_id_reg_addr,
+			&modelid, MSM_CAMERA_I2C_WORD_DATA);
+		if (rc < 0) {
+			pr_err("%s: %s: model id read failed, id reg: 0x%x\n",
+				__func__, sensor_name,
+				slave_info->sensor_model_id_reg_addr);
+			return rc;
+		}
+		pr_info("%s: read model id: 0x%x\n", __func__, modelid);
+		if ((modelid & slave_info->sensor_model_id) != modelid) {
+			pr_err("%s model id 0x%x does NOT match 0x%x\n",
+				__func__, modelid, slave_info->sensor_model_id);
+			return -ENODEV;
+		}
 	}
 	return rc;
 }

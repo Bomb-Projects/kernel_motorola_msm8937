@@ -742,8 +742,15 @@ int32_t legacy_msm_sensor_driver_probe(void *setting,
 			slave_info32->sensor_id_info.sensor_id_mask;
 		slave_info->sensor_id_info.sensor_id =
 				slave_info32->sensor_id_info.sensor_id;
+		slave_info->sensor_id_info.sensor_id2 =
+			slave_info32->sensor_id_info.sensor_id2;
+		slave_info->sensor_id_info.sensor_model_id_reg_addr =
+			slave_info32->sensor_id_info.sensor_model_id_reg_addr;
+		slave_info->sensor_id_info.sensor_model_id =
+			slave_info32->sensor_id_info.sensor_model_id;
 
 		slave_info->slave_addr = slave_info32->slave_addr;
+		slave_info->slave_addr2 = slave_info32->slave_addr2;
 		slave_info->power_setting_array.size =
 			slave_info32->power_setting_array.size;
 		slave_info->power_setting_array.size_down =
@@ -876,6 +883,11 @@ int32_t legacy_msm_sensor_driver_probe(void *setting,
 	camera_info->sensor_id_reg_addr =
 		slave_info->sensor_id_info.sensor_id_reg_addr;
 	camera_info->sensor_id = slave_info->sensor_id_info.sensor_id;
+	camera_info->sensor_id2 = slave_info->sensor_id_info.sensor_id2;
+	camera_info->sensor_model_id_reg_addr =
+		slave_info->sensor_id_info.sensor_model_id_reg_addr;
+	camera_info->sensor_model_id =
+		slave_info->sensor_id_info.sensor_model_id;
 	camera_info->sensor_id_mask = slave_info->sensor_id_info.sensor_id_mask;
 
 	/* Fill CCI master, slave address and CCI default params */

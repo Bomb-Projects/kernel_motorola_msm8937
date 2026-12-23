@@ -169,6 +169,7 @@ enum msm_actuator_write_type {
 enum msm_actuator_i2c_operation {
 	MSM_ACT_WRITE = 0,
 	MSM_ACT_POLL,
+	MSM_ACT_READ_SET,
 };
 
 enum actuator_type {
@@ -176,6 +177,7 @@ enum actuator_type {
 	ACTUATOR_PIEZO,
 	ACTUATOR_HVCM,
 	ACTUATOR_BIVCM,
+	ACTUATOR_MOT_HVCM,
 };
 
 enum msm_flash_driver_type {
@@ -284,7 +286,10 @@ struct msm_sensor_init_params {
 struct msm_sensor_id_info_t {
 	unsigned short sensor_id_reg_addr;
 	unsigned short sensor_id;
+	unsigned short sensor_id2;
 	unsigned short sensor_id_mask;
+	unsigned short sensor_model_id_reg_addr;
+	unsigned short sensor_model_id;
 };
 
 struct msm_camera_sensor_slave_info {
@@ -295,6 +300,7 @@ struct msm_camera_sensor_slave_info {
 	char flash_name[32];
 	enum msm_sensor_camera_id_t camera_id;
 	unsigned short slave_addr;
+	unsigned short slave_addr2;
 	enum i2c_freq_mode_t i2c_freq_mode;
 	enum msm_camera_i2c_reg_addr_type addr_type;
 	struct msm_sensor_id_info_t sensor_id_info;

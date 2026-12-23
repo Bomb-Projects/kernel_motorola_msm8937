@@ -10,4 +10,11 @@ config MSMB_CAMERA_LEGACY
 	  adds support for the camera driver stack including sensor, isp
 	  and postprocessing drivers. (Legacy)
 
+config MSMB_CAMERA_2017
+	bool "Motorola 2017 camera support"
+	depends on MSMB_CAMERA_LEGACY
+	help
+	  Enable the Motorola 2017 actuator and camera compatibility
+	  changes used by the Aljeter MSM8937 camera stack.
+
 endmenu
