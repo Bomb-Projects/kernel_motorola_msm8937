@@ -1,0 +1,9 @@
+/* MSM8937/Aljeter platform-specific setup. */
+
+#include "qcom/msm8937.dtsi"
+#include "qcom/msm8937-pinctrl.dtsi"
+
+#include "peripheral/msm8937-dtv.dtsi"
+#include "peripheral/msm8937-ltr559.dtsi"
+#include "peripheral/msm8937-stml0xx.dtsi"
+#include "peripheral/msm8937-synaptics_dsx_i2c.dtsi"

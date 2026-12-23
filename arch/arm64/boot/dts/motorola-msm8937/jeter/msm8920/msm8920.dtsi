@@ -1,0 +1,10 @@
+/* MSM8920/Jeter platform-specific setup. */
+
+#define SOC_MSM8917
+
+#include "qcom/msm8917-audio.dtsi"
+#include "qcom/msm8917-pinctrl.dtsi"
+
+#include "peripheral/msm8917-fps.dtsi"
+#include "peripheral/msm8917-i2c.dtsi"
+#include "peripheral/msm8917-misc-pinctrl.dtsi"

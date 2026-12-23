@@ -1,0 +1,44 @@
+&soc {
+	qcom,msm-thermal {
+		qcom,config-info = "cedric";
+	};
+
+	sys_temp_support {
+		compatible = "mmi,sys-temp";
+		mmi,temperature-names = "front_temp",
+					"back_temp";
+		status = "ok";
+	};
+};
+
+&pm8937_vadc {
+	pa_therm1 {
+		label = "chg_therm";
+	};
+
+	case_therm {
+		label = "msm_therm";
+	};
+};
+
+/* Jeter-specific configuration */
+
+&pm8937_vadc {
+	pa_therm1 {
+		label = "msm_therm";
+	};
+
+	case_therm {
+		label = "chg_therm";
+	};
+};
+
+&soc{
+	qcom,msm-thermal {
+#if defined(DEVICE_JETER)
+		qcom,config-info = "jeter";
+#else
+		qcom,config-info = "aljeter";
+#endif
+	};
+};
