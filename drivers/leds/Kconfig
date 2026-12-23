@@ -806,6 +806,13 @@ config LEDS_QTI_TRI_LED
 	  at max and each is controlled by a PWM channel used for dimming
 	  or blinking.
 
+config LEDS_ATC
+	tristate "Support for PMIC ATC LED"
+	depends on LEDS_CLASS && SPMI && OF
+	select REGMAP_SPMI
+	help
+	  This driver supports the ATC LED functionality of Qualcomm PMICs.
+
 config LEDS_QPNP
 	tristate "Support for QPNP LEDs"
 	depends on LEDS_CLASS && SPMI
