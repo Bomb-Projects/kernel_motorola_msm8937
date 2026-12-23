@@ -295,6 +295,13 @@ config QCOM_COINCELL
 	  to maintain PMIC register and RTC state in the absence of
 	  external power.
 
+config MOTO_UTAG
+	tristate "Motorola utag driver"
+	default n
+	help
+	  Enable access to Motorola configuration and hardware utags through
+	  procfs.
+
 config SGI_GRU
 	tristate "SGI GRU driver"
 	depends on X86_UV && SMP
