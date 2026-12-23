@@ -15,9 +15,7 @@ static int __init msmb_camera_init(void)
 	msmb_camera_enable = true;
 
 #if IS_ENABLED(CONFIG_MSMB_CAMERA_LEGACY)
-#endif
-
-#if IS_ENABLED(CONFIG_MSMB_CAMERA_LEGACY_M)
+	msmb_camera_enable = false;
 #endif
 
 	if (msmb_camera_enable)

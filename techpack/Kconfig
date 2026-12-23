@@ -8,5 +8,6 @@ config TECHPACK_AUDIO_DISABLE
 	  Sometimes useful for reducing kernel binary size.
 
 source "techpack/data/Kconfig"
+source "techpack/camera-legacy/Kconfig"
 
 endmenu
