@@ -1,4 +1,10 @@
 # SPDX-License-Identifier: GPL-2.0-only
+config SENSORS
+	bool "Sensors Class Support"
+	help
+	  Enable the Android-compatible sensors class used by the Motorola
+	  SAR drivers.
+
 config SENSORS_SSC
 	bool "Enable Sensors Driver Support for SSC"
 	help

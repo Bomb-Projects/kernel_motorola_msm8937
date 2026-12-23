@@ -901,4 +901,18 @@ config INPUT_EGISTEC_5XX
 	  Say Y here if you wish to include support for the Egistec ET5XX
 	  fingerprint sensor family.
 
+config INPUT_SX9310_TRIPLE
+	tristate "SX9310 SAR sensor with triple channels"
+	depends on I2C && SENSORS
+	default n
+	help
+	  Say Y to enable the Motorola triple-channel SX9310 SAR sensor.
+
+config INPUT_ABOV
+	tristate "ABOV SAR sensor"
+	depends on I2C && SENSORS
+	default n
+	help
+	  Say Y to enable the ABOV SAR sensor used by Aljeter revisions.
+
 endif

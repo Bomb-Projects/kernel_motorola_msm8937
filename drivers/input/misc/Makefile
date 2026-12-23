@@ -87,6 +87,8 @@ obj-$(CONFIG_INPUT_YEALINK)		+= yealink.o
 obj-$(CONFIG_INPUT_IDEAPAD_SLIDEBAR)	+= ideapad_slidebar.o
 obj-$(CONFIG_INPUT_EGISTEC_320)		+= et320-int.o navi_input.o
 obj-$(CONFIG_INPUT_EGISTEC_5XX)		+= et320-int.o navi_input.o
+obj-$(CONFIG_INPUT_SX9310_TRIPLE)	+= sx9310_triple.o
+obj-$(CONFIG_INPUT_ABOV)		+= abov_sar.o
 
 ifeq ($(CONFIG_INPUT_EGISTEC_5XX),y)
 EXTRA_CFLAGS += -DET_5XX_SERIES
