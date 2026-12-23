@@ -85,3 +85,9 @@ obj-$(CONFIG_INPUT_WM831X_ON)		+= wm831x-on.o
 obj-$(CONFIG_INPUT_XEN_KBDDEV_FRONTEND)	+= xen-kbdfront.o
 obj-$(CONFIG_INPUT_YEALINK)		+= yealink.o
 obj-$(CONFIG_INPUT_IDEAPAD_SLIDEBAR)	+= ideapad_slidebar.o
+obj-$(CONFIG_INPUT_EGISTEC_320)		+= et320-int.o navi_input.o
+obj-$(CONFIG_INPUT_EGISTEC_5XX)		+= et320-int.o navi_input.o
+
+ifeq ($(CONFIG_INPUT_EGISTEC_5XX),y)
+EXTRA_CFLAGS += -DET_5XX_SERIES
+endif

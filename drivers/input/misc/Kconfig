@@ -885,4 +885,20 @@ config INPUT_SC27XX_VIBRA
 	  To compile this driver as a module, choose M here. The module will
 	  be called sc27xx_vibra.
 
+config INPUT_EGISTEC_320
+	tristate "Egistec ET320 fingerprint sensor"
+	depends on OF && SPI
+	default n
+	help
+	  Say Y here if you wish to include support for the Egistec ET320
+	  fingerprint sensor used by the Aljeter platform.
+
+config INPUT_EGISTEC_5XX
+	tristate "Egistec ET5XX fingerprint sensor"
+	depends on OF && SPI
+	default n
+	help
+	  Say Y here if you wish to include support for the Egistec ET5XX
+	  fingerprint sensor family.
+
 endif
