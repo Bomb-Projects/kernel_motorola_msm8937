@@ -78,9 +78,6 @@
 			"AMIC1", "MIC BIAS External",
 			"AMIC2", "MIC BIAS External2",
 			"AMIC3", "MIC BIAS External";
-#ifndef DEVICE_JETER
-		/delete-property/ qcom,quin-mi2s-gpios;
-#endif
 	};
 };
 
