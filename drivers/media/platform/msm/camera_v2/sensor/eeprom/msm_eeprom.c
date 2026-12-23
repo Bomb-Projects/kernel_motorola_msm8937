@@ -18,29 +18,11 @@
 #include "msm_sd.h"
 #include "msm_cci.h"
 #include "msm_eeprom.h"
-#if IS_ENABLED(CONFIG_MACH_XIAOMI_MSM8937)
-#include <xiaomi-msm8937/mach.h>
-#endif
-#if IS_ENABLED(CONFIG_MACH_XIAOMI_SDM439)
-#include <xiaomi-sdm439/mach.h>
-#endif
 
-#if IS_ENABLED(CONFIG_MACH_FAMILY_XIAOMI_ULYSSE)
-extern void xiaomi_ulysse_set_s_vendor_eeprom(struct platform_device *pdev, struct msm_eeprom_ctrl_t *e_ctrl, struct msm_eeprom_board_info *eb_info);
-#endif
-#if IS_ENABLED(CONFIG_MACH_FAMILY_XIAOMI_WINGTECH)
-extern int xiaomi_wingtech_eeprom_match_id(struct msm_eeprom_ctrl_t *e_ctrl, struct msm_eeprom_board_info *eb_info);
-#endif
-#if IS_ENABLED(CONFIG_MACH_XIAOMI_RIVA) || IS_ENABLED(CONFIG_MACH_XIAOMI_ROLEX)
-extern int xiaomi_wingtech_eeprom_init_ov13850_reg_otp(struct msm_eeprom_ctrl_t *e_ctrl);
-#endif
 
 #undef CDBG
 #define CDBG(fmt, args...) pr_debug(fmt, ##args)
 
-#if IS_ENABLED(CONFIG_MACH_XIAOMI_SDM439)
-#include "msm_eeprom_xiaomi_sdm439.h"
-#endif
 
 DEFINE_MSM_MUTEX(msm_eeprom_mutex);
 #ifdef CONFIG_COMPAT
@@ -1852,24 +1834,7 @@ static int msm_eeprom_platform_probe(struct platform_device *pdev)
 			goto memdata_free;
 		}
 
-#if IS_ENABLED(CONFIG_MACH_XIAOMI_RIVA) || IS_ENABLED(CONFIG_MACH_XIAOMI_ROLEX)
-		if (xiaomi_msm8937_mach_get() == XIAOMI_MSM8937_MACH_RIVA ||
-			xiaomi_msm8937_mach_get() == XIAOMI_MSM8937_MACH_ROLEX) {
-			if (!strcmp(eb_info->eeprom_name, "ov13850")) {
-				xiaomi_wingtech_eeprom_init_ov13850_reg_otp(e_ctrl);
-			}
-		}
-#endif
 
-#if IS_ENABLED(CONFIG_MACH_XIAOMI_SDM439)
-		if (xiaomi_sdm439_mach_get()) {
-			rc = xiaomi_sdm439_read_eeprom_info_for_gc5035(e_ctrl, &e_ctrl->cal_data);
-			if (rc < 0) {
-				pr_err("%s: xiaomi_sdm439_read_eeprom_info_for_gc5035 failed\n", __func__);
-				goto power_down;
-			}
-		}
-#endif
 
 		rc = read_eeprom_memory(e_ctrl, &e_ctrl->cal_data);
 		if (rc < 0) {
@@ -1880,19 +1845,7 @@ static int msm_eeprom_platform_probe(struct platform_device *pdev)
 			CDBG("memory_data[%d] = 0x%X\n", j,
 				e_ctrl->cal_data.mapdata[j]);
 
-#if IS_ENABLED(CONFIG_MACH_FAMILY_XIAOMI_ULYSSE)
-		if (xiaomi_msm8937_mach_get_family() == XIAOMI_MSM8937_MACH_FAMILY_ULYSSE) {
-			xiaomi_ulysse_set_s_vendor_eeprom(pdev, e_ctrl, eb_info);
-		}
-#endif
 
-#if IS_ENABLED(CONFIG_MACH_FAMILY_XIAOMI_WINGTECH)
-		if (xiaomi_msm8937_mach_get_family() == XIAOMI_MSM8937_MACH_FAMILY_WINGTECH) {
-			rc = xiaomi_wingtech_eeprom_match_id(e_ctrl, eb_info);
-			if (rc != 0)
-				goto power_down;
-		}
-#endif
 
 		e_ctrl->is_supported |= msm_eeprom_match_crc(&e_ctrl->cal_data);
 

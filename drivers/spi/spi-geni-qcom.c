@@ -19,9 +19,6 @@
 #include <linux/spi/spi.h>
 #include <linux/spi/spi-geni-qcom.h>
 #include <linux/pinctrl/consumer.h>
-#if IS_ENABLED(CONFIG_MACH_XIAOMI_SDM439)
-#include <xiaomi-sdm439/mach.h>
-#endif
 
 #define SPI_NUM_CHIPSELECT	(4)
 static int spi_xfer_timeout_ms = 250;
@@ -1621,10 +1618,6 @@ static int spi_geni_probe(struct platform_device *pdev)
 	struct device_node *wrapper_ph_node;
 	bool rt_pri;
 
-#if IS_ENABLED(CONFIG_MACH_XIAOMI_SDM439)
-	if (xiaomi_sdm439_mach_get())
-		spi_xfer_timeout_ms = 1500;
-#endif
 
 	spi = spi_alloc_master(&pdev->dev, sizeof(struct spi_geni_master));
 	if (!spi) {

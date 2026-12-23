@@ -39,10 +39,6 @@
 #include <linux/kthread.h>
 #include <linux/sched.h>
 #include <uapi/linux/sched/types.h>
-#if IS_ENABLED(CONFIG_MACH_XIAOMI_SDM439)
-#include <xiaomi-sdm439/mach.h>
-#include <xiaomi-sdm439/backlight.h>
-#endif
 #include "mdss_fb.h"
 #include "mdss_mdp_splash_logo.h"
 #define CREATE_TRACE_POINTS
@@ -1140,55 +1136,16 @@ static ssize_t reading_mode_show(struct device *dev,
 	return ret;
 }
 
-#if IS_ENABLED(CONFIG_MACH_XIAOMI_SDM439)
-static int xiaomi_sdm439_hbm_mode = 0;
-#if IS_ENABLED(CONFIG_MFD_TI_LMU_MI439)
-extern int xiaomi_sdm439_ti_hbm_set(enum xiaomi_sdm439_backlight_hbm_mode hbm_mode);
-#endif
-#if IS_ENABLED(CONFIG_BACKLIGHT_KTD3136_MI439)
-extern int xiaomi_sdm439_ktd_hbm_set(enum xiaomi_sdm439_backlight_hbm_mode hbm_mode);
-#endif
-#endif
 
 static ssize_t hbm_show(struct device *dev,
 		struct device_attribute *attr, char *buf)
 {
-#if IS_ENABLED(CONFIG_MACH_XIAOMI_SDM439)
-	if (xiaomi_sdm439_mach_get())
-		return scnprintf(buf, PAGE_SIZE, "%d\n", (xiaomi_sdm439_hbm_mode <= XIAOMI_SDM439_HBM_MODE_DEFAULT) ? 0 : xiaomi_sdm439_hbm_mode);
-#endif
 
 	return scnprintf(buf, PAGE_SIZE, "hbm is unsupported\n");
 }
 static ssize_t hbm_store(struct device *dev,
 	struct device_attribute *attr, const char *buf, size_t len)
 {
-#if IS_ENABLED(CONFIG_MACH_XIAOMI_SDM439)
-	if (xiaomi_sdm439_mach_get()) {
-		sscanf(buf, "%d", &xiaomi_sdm439_hbm_mode) ;
-		if (xiaomi_sdm439_hbm_mode == 12 || xiaomi_sdm439_hbm_mode == 1)
-			xiaomi_sdm439_hbm_mode = XIAOMI_SDM439_HBM_MODE_LEVEL2;
-		else if (xiaomi_sdm439_hbm_mode == 11)
-			xiaomi_sdm439_hbm_mode = XIAOMI_SDM439_HBM_MODE_LEVEL1;
-		else
-			xiaomi_sdm439_hbm_mode = XIAOMI_SDM439_HBM_MODE_DEFAULT;
-
-		switch (xiaomi_sdm439_backlight_ic_type_get()) {
-#if IS_ENABLED(CONFIG_MFD_TI_LMU_MI439)
-			case XIAOMI_SDM439_BACKLIGHT_IC_LM3697:
-				xiaomi_sdm439_ti_hbm_set(xiaomi_sdm439_hbm_mode);
-				break;
-#endif
-#if IS_ENABLED(CONFIG_BACKLIGHT_KTD3136_MI439)
-			case XIAOMI_SDM439_BACKLIGHT_IC_KTD3136:
-				xiaomi_sdm439_ktd_hbm_set(xiaomi_sdm439_hbm_mode);
-				break;
-#endif
-			default:
-				break;
-		}
-	}
-#endif
 
 	return len;
 }

@@ -443,14 +443,6 @@ LINUXINCLUDE    := \
 		-I$(objtree)/include \
 		$(USERINCLUDE)
 
-USERINCLUDE     += \
-                -I$(srctree)/techpack/xiaomi-msm8937/include/uapi \
-                -I$(srctree)/techpack/xiaomi-sdm439/include/uapi
-
-LINUXINCLUDE    += \
-                -I$(srctree)/techpack/xiaomi-msm8937/include \
-                -I$(srctree)/techpack/xiaomi-sdm439/include
-
 KBUILD_AFLAGS   := -D__ASSEMBLY__
 KBUILD_CFLAGS   := -Wall -Wundef -Wstrict-prototypes -Wno-trigraphs \
 		   -fno-strict-aliasing -fno-common -fshort-wchar \
@@ -1379,8 +1371,6 @@ headers_install: __headers
 	$(Q)$(MAKE) $(hdr-inst)=include/uapi dst=include
 	$(Q)$(MAKE) $(hdr-inst)=arch/$(SRCARCH)/include/uapi $(hdr-dst)
 	$(Q)$(MAKE) $(hdr-inst)=techpack/audio-legacy/include/uapi dst=techpack/audio/include
-	$(Q)$(MAKE) $(hdr-inst)=techpack/camera-legacy/include/uapi
-	$(Q)$(MAKE) $(hdr-inst)=techpack/camera-legacy-m/include/uapi
 
 PHONY += headers_check_all
 headers_check_all: headers_install_all
@@ -1391,8 +1381,6 @@ headers_check: headers_install
 	$(Q)$(MAKE) $(hdr-inst)=include/uapi dst=include HDRCHECK=1
 	$(Q)$(MAKE) $(hdr-inst)=arch/$(SRCARCH)/include/uapi $(hdr-dst) HDRCHECK=1
 	$(Q)$(MAKE) $(hdr-inst)=techpack/audio-legacy/include/uapi dst=techpack/audio/include HDRCHECK=1
-	$(Q)$(MAKE) $(hdr-inst)=techpack/camera-legacy/include/uapi HDRCHECK=1
-	$(Q)$(MAKE) $(hdr-inst)=techpack/camera-legacy-m/include/uapi HDRCHECK=1
 
 # ---------------------------------------------------------------------------
 # Kernel selftest

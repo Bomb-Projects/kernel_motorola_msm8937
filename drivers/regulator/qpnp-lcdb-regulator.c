@@ -17,12 +17,6 @@
 #include <linux/regulator/of_regulator.h>
 #include <linux/regulator/machine.h>
 #include <linux/qpnp/qpnp-revid.h>
-#if IS_ENABLED(CONFIG_MACH_XIAOMI_SDM439)
-#include <xiaomi-sdm439/mach.h>
-#if IS_ENABLED(CONFIG_TOUCHSCREEN_SYSCTL_MI439)
-#include <xiaomi-sdm439/touchscreen.h>
-#endif
-#endif
 
 #define QPNP_LCDB_REGULATOR_DRIVER_NAME		"qcom,qpnp-lcdb-regulator"
 
@@ -587,10 +581,6 @@ static int qpnp_lcdb_ttw_enter(struct qpnp_lcdb *lcdb)
 		return rc;
 
 	val = 0;
-#if IS_ENABLED(CONFIG_MACH_FAMILY_XIAOMI_OLIVE)
-	if (xiaomi_sdm439_mach_get_family() == XIAOMI_SDM439_MACH_FAMILY_OLIVE)
-		val = 2;
-#endif
 	rc = qpnp_lcdb_write(lcdb, lcdb->base + LCDB_PWRUP_PWRDN_CTL_REG,
 			     &val, 1);
 	if (rc < 0)
@@ -1367,11 +1357,6 @@ static int qpnp_lcdb_ldo_regulator_disable(struct regulator_dev *rdev)
 		return 0;
 
 	mutex_lock(&lcdb->lcdb_mutex);
-#if IS_ENABLED(CONFIG_MACH_FAMILY_XIAOMI_OLIVE) && IS_ENABLED(CONFIG_TOUCHSCREEN_SYSCTL_MI439)
-	if (xiaomi_sdm439_mach_get_family() == XIAOMI_SDM439_MACH_FAMILY_OLIVE && xiaomi_sdm439_touchscreen_get_dt2w_state())
-		rc = 0;
-	else
-#endif
 	rc = qpnp_lcdb_disable(lcdb);
 	if (rc < 0)
 		pr_err("Failed to disable lcdb rc=%d\n", rc);
@@ -1460,11 +1445,6 @@ static int qpnp_lcdb_ncp_regulator_disable(struct regulator_dev *rdev)
 		return 0;
 
 	mutex_lock(&lcdb->lcdb_mutex);
-#if IS_ENABLED(CONFIG_MACH_FAMILY_XIAOMI_OLIVE) && IS_ENABLED(CONFIG_TOUCHSCREEN_SYSCTL_MI439)
-	if (xiaomi_sdm439_mach_get_family() == XIAOMI_SDM439_MACH_FAMILY_OLIVE && xiaomi_sdm439_touchscreen_get_dt2w_state())
-		rc = 0;
-	else
-#endif
 	rc = qpnp_lcdb_disable(lcdb);
 	if (rc < 0)
 		pr_err("Failed to disable lcdb rc=%d\n", rc);
@@ -1546,10 +1526,6 @@ static int qpnp_lcdb_regulator_register(struct qpnp_lcdb *lcdb, u8 type)
 		rdesc->off_on_delay	= off_on_delay;
 		rdesc->n_voltages = ((MAX_VOLTAGE_MV - MIN_VOLTAGE_MV)
 					/ voltage_step) + 1;
-#if IS_ENABLED(CONFIG_MACH_XIAOMI_SDM439)
-		if (xiaomi_sdm439_mach_get())
-			rdesc->n_voltages = 0;
-#endif
 		rdev			= lcdb->ldo.rdev;
 	} else if (type == NCP) {
 		node			= lcdb->ncp.node;
@@ -1558,10 +1534,6 @@ static int qpnp_lcdb_regulator_register(struct qpnp_lcdb *lcdb, u8 type)
 		rdesc->off_on_delay	= off_on_delay;
 		rdesc->n_voltages = ((MAX_VOLTAGE_MV - MIN_VOLTAGE_MV)
 					/ voltage_step) + 1;
-#if IS_ENABLED(CONFIG_MACH_XIAOMI_SDM439)
-		if (xiaomi_sdm439_mach_get())
-			rdesc->n_voltages = 0;
-#endif
 		rdev			= lcdb->ncp.rdev;
 	} else {
 		pr_err("Invalid regulator type %d\n", type);

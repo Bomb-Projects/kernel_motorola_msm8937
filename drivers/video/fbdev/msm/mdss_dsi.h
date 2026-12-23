@@ -93,12 +93,6 @@ enum dsi_panel_bl_ctrl {
 	BL_PWM,
 	BL_WLED,
 	BL_DCS_CMD,
-#if IS_ENABLED(CONFIG_BACKLIGHT_KTD3136_MI439)
-	BL_KTD3136_MI439,
-#endif
-#if IS_ENABLED(CONFIG_MFD_TI_LMU_MI439)
-	BL_LM3697_MI439,
-#endif
 	UNKNOWN_CTRL,
 };
 
@@ -608,27 +602,6 @@ struct mdss_dsi_ctrl_pdata {
 
 	bool phy_power_off;
 
-#if IS_ENABLED(CONFIG_MACH_FAMILY_XIAOMI_ULYSSE)
-	int xiaomi_ulysse_ID0_status;
-	int xiaomi_ulysse_ID1_status;
-	int xiaomi_ulysse_lcmio_en_gpio;
-	int xiaomi_ulysse_lcm_vci_en_gpio;
-	int xiaomi_ulysse_ocp2131_enp_gpio;
-	int xiaomi_ulysse_ocp2131_enn_gpio;
-
-	int xiaomi_ulysse_board_id0_gpio; // 20
-	int xiaomi_ulysse_board_id1_gpio; // 21
-	int xiaomi_ulysse_ID0_status_gpio; // 59
-	int xiaomi_ulysse_ID1_status_gpio; // 66
-#endif
-#if IS_ENABLED(CONFIG_MACH_FAMILY_XIAOMI_WINGTECH)
-	bool wingtech_is_Lcm_Present;
-#endif
-#if IS_ENABLED(CONFIG_MACH_XIAOMI_SDM439)
-	struct dsi_panel_cmds xiaomi_sdm439_CABC_off_cmds;
-	struct dsi_panel_cmds xiaomi_sdm439_CE_off_cmds;
-	struct dsi_panel_cmds xiaomi_sdm439_default_gamma_cmds;
-#endif
 };
 
 struct dsi_status_data {

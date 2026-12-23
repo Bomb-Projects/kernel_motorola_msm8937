@@ -201,18 +201,14 @@ void thaw_fingerprintd(void)
 			break;
 		if (!fp_hidl_thawed) {
 			if ((!memcmp(p->comm, "android.hardware.biometrics.fingerprint@2.1-service", 52)) ||
-				(!memcmp(p->comm,"android.hardware.biometrics.fingerprint@2.1-service.xiaomi_mi439", 65)) ||
-				(!memcmp(p->comm,"android.hardware.biometrics.fingerprint@2.1-service.xiaomi_ulysse", 66)) ||
-				(!memcmp(p->comm,"android.hardware.biometrics.fingerprint@2.1-service.xiaomi_wt8937", 66))) {
+				(!memcmp(p->comm, "android.hardware.biometrics.fingerprint@2.1-service", 52))) {
 				__thaw_task(p);
 				fp_hidl_thawed = true;
 				continue;
 			}
 		}
 		if (!gx_fpd_thawed) {
-			if ((!memcmp(p->comm, "gx_fpd", 7)) ||
-				(!memcmp(p->comm,"land_gx_fpd", 12)) ||
-				(!memcmp(p->comm,"santoni_gx_fpd", 15))) {
+			if ((!memcmp(p->comm, "gx_fpd", 7))) {
 				__thaw_task(p);
 				gx_fpd_thawed = true;
 				continue;
